@@ -1,0 +1,49 @@
+
+% The subsections written are only suggestions, to display how sections and subsections may look for your thesis
+
+
+
+
+Individual neurons are the basic signaling units in the brain. The neurons cell membrane has a layer of ions across its inner and outer surface. The membrane acts as a barrier for diffusion, and this separation gives rise to a difference in voltage across the cell membrane, called the membrane potential \cite{kandel2000principles}. Signaling arises from brief changes in the membrane potential caused by electric current across the membrane. When this current induces a large enough change in membrane potential to reach a threshold, the cell produces an action potential. The continuous regeneration of this action potential is the basis of how neurons output information through a structure known as the axon, which can be connected to other nervous cells \cite{stevens1979neuron}. How a neuron responds is largely influenced by the total input it receives. The most general form of neural response is a tonic spike pattern \cite{gerstner2014neuronal}. The tonic spike pattern can be described as a constant time delay between spikes, the inter-spike interval (ISI). It has been shown that biological neurons show spike frequency adaptation (SFA) after prolonged stimulation, which can be described by an increasing ISI for every successive spike \cite{ganguly2024spike}. Examples of these firing patterns can be seen in figure \ref{fig: firing patterns} below. Behavior arises from specific sets of interconnected neurons combining to form networks of neurons \cite{kandel2000principles}. These interactions lead to activity that can be categorized into highly structured temporal patterns. Among these highly structured temporal patterns there has been observed oscillations, which are fluctuating waves of neural activity \cite{avitan2022not}, \cite{aladjalova1957infra}. These oscillations have been observed at different frequencies. 
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=0.20\linewidth]{figures//03 introduction/firing patterns.png}
+    \caption{Example of tonic and adaptating firing pattern, interpreted from \cite{gerstner2014neuronal}. \textbf{Upper panel}, tonic firing pattern with a high (top) and low (bottom) frequency. \textbf{Lower panel}, same as in upper panel, for an adapting firing pattern.}
+    \label{fig: firing patterns}
+\end{figure}
+
+
+
+\section{Ultraslow oscillations in the MEC}
+
+The medial entorhinal cortex (MEC) is involved in the brains spatial processing, and is shown to contain a topographically organized neural map of the spatial environment \cite{hafting2005microstructure}. The MEC has also been shown to play a key part in memory formation \cite{kandel2000principles}, \cite{squire2004medial}. Oscillatory sequences might play a part in coordination of entorhinal circuit elements, and enables the circuit to keep track of time \cite{gonzalo2024minute}. The MEC displays activity that can be organized into theta (6-9 Hz) oscillations \cite{quirk2021precisely}, gamma (40–100 Hz) oscillations \cite{chrobak1998gamma}, as well as ultraslow (< 0.1 Hz) oscillations \cite{gonzalo2024minute}. These ultraslow oscillations were observed in experiments done with head-fixed mice running on a rotating wheel for 30-60 seconds, in complete darkness. This was to achieve sensory-deprived conditions. There were no rewards given to indicate elapsed time or distance covered. 
+
+
+\section{Computational models for population activity}
+
+Theoretical neuroscientists have turned to models they call neural networks, to capture the architecture of and simulate most actual neural circuits \cite{kandel2000principles}. In 1952, two neuroscientists managed to measure the flow of electric current through the surface membrane of a giant squid axon. The experimental data was the basis for building a mathematical model to simulate action potentials \cite{hodgkin1952quantitative}, \cite{fan2019brief}. Since then, numerous models to answer questions in neuroscience have been established \cite{sterratt2023principles}, \cite{schwartz1993computational}. Models to describe the generation of activity from a specific input for a single neuron, and especially adaptative neuron models, have gained significant momentum within the last few years \cite{ganguly2024spike}. These models seek to generate SFA from a prolonged stimulus. Previous work has shown models of neural networks that display traveling waves of activity, or oscillations, in the presence of SFA \cite{hansel199813}, and that neuronal assemblies with SFA may serve as building blocks for adjusting the time scale of sequential activity \cite{setareh2018excitable}. 
+
+\begin{comment}
+    \section{Neural networks}
+
+Neurons can be assembled into networks of neurons. Brain functions can emerge from the interplay between neurons in these networks \cite{rabinovich2008transient}. Neural networks can therefore be interpreted as dynamical systems that perform computations, to execute certain tasks \cite{vyas2020computation}. The state of these systems can be affected by the firing rates of the neurons. SFA has been shown to modulate propagation speed of activity in neural networks \cite{setareh2018excitable}. 
+
+
+
+\subsection{Coordination of neural activity within neural networks}
+
+In neural networks, the timing of neural activity is an important feature. These oscillations of neural activity coordinate nervous cells across and within neural networks, and can occur over various time scales \cite{colgin2016rhythms}. Neural activity in the medial entorhinal cortex (MEC) has shown to have the capacity to be organized into ultraslow oscillations (tens of seconds to minutes between each oscillation, < 0.1 Hz) \cite{gonzalo2024minute}. The entorhinal cortex has also been shown to exhibit what is known as theta (6-9 Hz) \cite{quirk2021precisely}, and gamma (40–100 Hz) \cite{chrobak1998gamma} oscillations. The underlying mechanisms supporting theta and gamma oscillations are fairly well understood (\cite{colgin2015theta}, \cite{bragin1995gamma},\cite{csicsvari2003mechanisms},\cite{colgin2013mechanisms}), but more is yet to be understood regarding the mechanisms for ultra-slow oscillations. The MEC supports a range of brain functions, including spatial information processing and episodic memory (\cite{lipton2008complementary}, \cite{sugar2019episodic}).
+\end{comment}
+
+\newpage
+
+\section{Main research question}
+
+
+%% the actual driving question of the project %%
+
+A driving question is how neuronal networks can support reliable behavior on a behaviourally relevant time scale \cite{setareh2018excitable}. There are multiple established computational models that can generate SFA reliably \cite{ganguly2024spike}, but more is to be understood regarding the factors influencing the time scale of a neuron displaying SFA. It also remains to be determined how SFA, among other factors, can influence the time scale of sequential activity in a neural network. We seek to adress these questions by characterizing single neuron models for generating spike trains, as well as models for a neural network displaying sequential activity.
+
+
+

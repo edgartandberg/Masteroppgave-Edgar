@@ -1,0 +1,343 @@
+%equations, bib. \\
+
+Theory for modeling single neurons, with and without adaptation for the LIF model can be found in the supplementary material (reference).
+
+
+\section{The Hodgkin-Huxley model}
+
+The Hodgkin-Huxley model \cite{hodgkin1952quantitative}, is a set of nonlinear differential equations that describe the sodium and potassium conductances as a function of the membrane potential and time. Using these equations, with experimental data from a squid axon, they were able to determine a model for the shape and conduction velocity of the action potential \cite{kandel2000principles}. The lipid bilayer, separating the interior and exterior of the cell, acts as a capacitor with a capacitance $C_{m}$. The current $I_{c}$ flowing into the capacitance of is written as:
+
+\begin{equation}
+ I_{C}   = \frac{dQ}{dt} = C_{m}\frac{du}{dt} 
+    \label{eq: capacitance dt}
+\end{equation}
+Where $Q$ is the charge, $u$ is the voltage across the cell membrane and $dt$ is the time derivative. The current through the ion channels are described by the equations for the three ion currents. The channels are characterized either by a maximum conductance or a resistance, and gating variables to model the probability that a channel is open at a given moment in time. 
+
+\subsection{Sodium current}
+
+The current for the sodium channel is given by:
+
+\begin{equation}
+    I_{\text{Na}}=g_{\text{Na}}m^{3}h(u-u_{\text{Na}})
+        \label{eq: sodium current}
+\end{equation}
+Where $g_{\text{Na}}$ is the maximum conductance for the sodium channel, $m$ and $h$ are the gating variables, $u$ is the total voltage across the cell membrane and $E_{Na}$ is the reversal potential. The dynamics of the gating variables m and h are described by:
+\begin{equation}
+    \frac{d m}{d t}=\alpha_m(u)(1-m)-\beta_m(u) m\\
+        \label{eq: dm/dt}
+\end{equation}
+\begin{equation}
+    \frac{d h}{d t}=\alpha_h(u)(1-h)-\beta_h(u) h \\
+    \label{eq: dh/dt}
+\end{equation}
+ $\alpha_{m}$, $\alpha_{h}$, $\beta_{m}$ and $\beta_{h}$ are rate constants for their respective ion channels and u is the membrane voltage. The rate variables here taken from the work by Sompolinksy et al. \cite{hansel199813} are described by:
+ \begin{equation}
+     \alpha_{m}(u) = 0.1\frac{(u+30)}{1-e^{(-(u+30)/10)}}
+    \label{eq: a_m}
+ \end{equation}
+\begin{equation}
+    \beta_{m}(u) = 4e^{(-(u+55)/18)}
+    \label{eq: b_m}
+\end{equation}
+Where u is the membrane voltage.
+
+
+\subsection{Potassium current}
+
+The current for the potassium channel is given by:
+
+ \begin{equation}
+    I_{\text{K}}=g_{\text{K}}n^{4}(u-u_{\text{K}})
+    \label{eq: potassium current}
+\end{equation}
+Where $g_{\text{K}}$ is the maximum conductance for the sodium channel, $n$ is the gating variable, $u$ is the total voltage across the cell membrane and $E_{K}$ is the reversal potential. The gating variable $n$ is described by: 
+\begin{equation}
+    \frac{d n}{d t}= \alpha_{n}(u)(1-n)-\beta_{n}(u) n
+    \label{eq: dn/dt}
+\end{equation}
+Where u is the total voltage across the cell membrane. The rate variables are described by:
+ \begin{equation}
+     \alpha_{n}(u) = 0.01\frac{(u+45)}{1-e^{(-(u+45)/10)}}
+    \label{eq: a_n}
+ \end{equation}
+\begin{equation}
+    \beta_{n}(u) = 0.125e^{(-(u+55)/80)}
+    \label{eq: b_n}
+\end{equation}
+Where $u$ is the total voltage across the cell membrane.
+\subsection{Leak current}
+
+
+The leak current is given by:
+
+ \begin{equation}
+    I_{\text{L}}=g_{\text{L}}(u-u_{\text{L}})
+    \label{eq: Leak current}
+\end{equation}
+Where $g_{\text{L}}$ is a voltage-independent conductance $g_{\text{L}} = 1/R$, $u$ is the total voltage across the cell membrane and $E_{L}$ is the reversal potential. 
+\newpage
+The equation governing the total ionic current is then:
+ 
+ \begin{equation}
+     \sum_{i}^{}I_{i} = I_{\text{Na}} + I_{\text{K}} + I_{\text{L}}
+    \label{eq: Ionic current}
+ \end{equation}
+Where the sum i runs over all ion channels. From this we arrive at the equation for the total current \cite{gerstner2014neuronal}:
+ \begin{equation}
+     I = I_{C} +  \sum_{k}^{}I_{k}
+    \label{eq: HH current}
+ \end{equation}So far we have described the equations governing the standard Hodgkin-Huxley model. In the present work we adopt three additional currents to describe the dynamics of the membrane potential, from Sompolinsky et al. \cite{hansel199813}. These are the A-current $I_{A}$, the persistent sodium current $I_{NaP}$ and the slow potassium current $I_{z}$.
+
+\subsection{A-Current}
+The A-current $I_{A}$ is described by:
+\begin{equation}
+    I_{A} = g_{A}ab(u-u_{A})
+    \label{eq: A-current}
+\end{equation}
+Where $g_{A}$ is the maximum conductance for the A-current, a and b are activation variables, $u$ is the total voltage across the cell membrane and $u_{A}$ is the reversal potential for the A-current. The activation variable $a$ is assumed instantaneous and satisfies:
+\begin{equation}
+    a = a_{\infty}(u) = \frac{1}{1+e^{(-(u+50)/4)}}
+    \label{eq: a_A}
+\end{equation}
+The activation variable $b$ satisfies:
+\begin{equation}
+    \frac{d b}{d t}= \frac{b_{\infty}(u)-b}{\tau_{b}}
+    \label{eq: b_A}
+\end{equation} 
+\begin{equation}
+    b_{\infty} = \frac{1}{1+e^{((u+70)/2)}}
+    \label{eq: b_infty}
+\end{equation}
+Where the time constant $\tau_{b}$ is assumed to be independent of the membrane potential and set to 10 msec.
+\subsection{Persistent Sodium Current}
+The persistent Sodium Current $I_{NaP}$ is described by:
+\begin{equation}
+    g_{NaP}s_{\infty}(u)(u-u_{Na})
+    \label{eq: Persistent Sodium Current}
+\end{equation}
+Where $g_{NaP}$ is the maximum conductance for the Persistent Sodium Current, and the activation variable $s_{\infty}$ satisfies:
+\begin{equation}
+    s_{\infty}(u) = \frac{1}{1+e^{(-0.3(u+50))}}
+    \label{eq: s_infty}
+\end{equation}
+\subsection{Slow Potassium Current}
+The Slow potassium current $I_{z}$ is described by:
+\begin{equation}
+    \frac{dz}{dt} = \frac{z_{\infty}(u)-z}{\tau_{z}}
+     \label{eq: dz/dt}
+\end{equation}
+Where the time constant $\tau_{z}$ is set to 60 msec and z is the activation variable for the slow potassium current. $z_{\infty}$ satisfies:
+\begin{equation}
+    z_{\infty}(u) = \frac{1}{1+e^{(-0.7(u+70))}}
+     \label{eq: z_infty}
+\end{equation}
+
+\section{Neuronal communication}
+
+To model a network of neurons, we first define the basis for modeling how neurons transmit signals, and how a network may be built. In the same way as biological neurons can either excite (activate) or inibit (deactivate) another neuron, we define two neural populations. The excitatory neurons, which send a signal that increases the likelihood of firing in our model, and the inhibitory neurons, which send a signal that decrease the likelihood of firing in our model. 
+
+\subsection{Synaptic transmission}
+
+We define the synaptic current from \cite{hansel199813}:
+\begin{equation}
+    I^{x}(\theta,t) = I^{xy}(\theta, t) + I^{xy}(\theta, t) + I^{x0}(\theta, t), \; \; \; \; y = E,I
+    \label{eq: synaptic input}
+\end{equation}
+$I^{x}(\theta,t)$ Is the total synaptic current received as a function of neuron no. in the population denoted by $\theta$, and the time $t$. $x$ is the type of neuron receiving synaptic input (E for excitatory or I for inhibitory), $I^{x y}(\theta,t)$ is the synaptic current to the $x$th population from the $y$th population, and $I^{x0}(\theta,t)$ is the external current (0) received by the $x$th population. These components represent synaptic conductances, which are described by:
+\begin{equation}
+    I^{xy}(\theta,t) = g_{y}(t)(u^{y}-u^{x}(\theta,t))
+    \label{eq: synaptic conductance}
+\end{equation}
+Where $g_{y}(t)$ is the conductance from the $y$th population as a function of time, $u^{y}$ and $u^{x}$ are the presynaptic and postsynaptic membrane potentials, respectively. The conductance is satisfies:
+\begin{equation}
+    g_{y}(t) = g_{y}\sum_{t_{i}}f(t-t_{i})
+    \label{eq: conductance function}
+\end{equation}
+Where $g_{y}$ is the maximum conductance from the $y$th population, and $f(t)$ is the synaptic response function where $t_{i}$ is the time of spiking in neuron i. The form used for the response function is:
+\begin{equation}
+    f(t) = e^{-t/\tau}
+    \label{eq: conductance response function}
+\end{equation}
+Where $\tau$ is the time constant of the synaptic response. 
+\newpage
+\subsection{Networks of neurons}
+By itself a single neuron is not intelligent. But a
+vast network of neurons can think, feel, remember, perceive, and generate the many remarkable
+phenomena that are collectively known as the mind \cite{kandel2000principles}. A widely understood model for organization of neurons in a network is the synfire chain \cite{abeles1991corticonics}. The synfire chain consists of unidirectionally connected assemblies of neurons, making up a feed-forward architecture \cite{setareh2018excitable}. Rate propagation models have also been studied \cite{kumar2010spiking}, where fluctuations of the firing rate is propagated instead of spikes, also with a feed-forward structure. Recent work has shown a model known as the excitation chain \cite{setareh2018excitable}, without a feed-forward architecture and neural assemblies connected bidirectionally. The excitation chain model, is supported by the fact that the same stimulus usually stimulates the same set of neurons each time, and thus forming the basis for the concept of neural assemblies \cite{gerstein1989neuronal}. 
+
+\section{Oscillations and sequences}
+Brain rythms, or oscillations, are periodically fluctuating waves of neuronal activity, that can be observed using LFP recordings \cite{colgin2016rhythms}. The activity is caused by successive neurons spiking, and can be sorted such that the oscillations appear as a repeating sequence on a spike raster plot, as seen in the example in figure \ref{fig:example raster} below. The neurons are not sorted according to anatomical proximity, but rather according to the correlation to another cells activity \cite{gonzalo2024minute}. The power spectral density (PSD) on the autocorrelation of a cells activity can be calculated to find the frequency of the oscillation.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=0.70\linewidth]{figures//02 Theory/example raster sompolinsky.pdf}
+    \caption{Example of raster plot displaying oscillatory sequences, interpreted from \cite{hansel199813}. Cell number on the y-axis and time in ms on x-axis. Every black dot represents a spike for the corresponding neuron.}
+    \label{fig:example raster}
+\end{figure}
+
+\begin{comment}
+\section{Modeling single neurons}
+
+The cell membrane of a neuron has a lipid bilayer, which is impermeable to most charged molecules. Exceptions include, but are not limited to, \ce{Na+}, \ce{Cl-} and \ce{K+} ions \cite{kandel2000principles}. Because of its high resistance, the cell membrane of a neuron maintains an excess negative charge caused by the slight deficit of \ce{K+} on the inside surface, and a an opposite, positive charge caused by a slight excess of \ce{K+} on its outside surface. By definition, the potential outside of the neuron is set to be 0. For a neuron that is dormant, the negative charge on its inside causes the difference in potential across the cell membrane to be negatively charged. Therefore,  the cell membrane maintains a capacitance $C_{m}$, described by the equation for capacitance \cite{dayan2005theoretical}:
+\begin{equation}
+     Q = C_{m}u
+     \label{eq:capacitance}
+\end{equation}
+where $C_{m}$ is the capacitance created by the cell membrane, $Q$ is the charge and $u$ is the voltage generated by the difference in charge. The difference in charge creates a difference in the potential, which will drive a current. To determine the current through the membrane, we can use the membrane capacitance according to equation \ref{eq:capacitance} and its derivative with respect to time:
+\begin{equation}
+    C_{m}\frac{du}{dt} = \frac{dQ}{dt} = I_{C}
+    \label{eq: capacitance dt}
+\end{equation}
+Where $I_{C}$ is the capacitive current passing through the membrane. Current passing through the cell at a given time point is defined as:
+\begin{equation}
+    I(t) = I_{C} + I_{R}
+    \label{eq:IC + IR}
+\end{equation}
+Where $I_{R}$ is given by ohms law:
+\begin{equation}
+    I_R=\frac{u_R}{R}=\frac{u-u_{\text {rest }}}{R}
+    \label{eq:I_R}
+\end{equation}
+Where $u_{R} = u - u_{rest}$ is the voltage across the resistor $R$. Combining equations \ref{eq: capacitance dt} and \ref{eq:I_R} gives us an expression for total current at a given time point \cite{dayan2005theoretical}:
+\begin{equation}
+    I(t) = C_{m}\frac{du}{dt} + \frac{u-u_{\text {rest }}}{R}
+    \label{eq:I(t)}
+\end{equation}
+
+
+\newpage
+\subsection{Leaky integrate-and-fire model}
+Neuronal dynamics can be interpreted as a summation of all inputs, or an integration process, in cohesion with a mechanism for triggering an action potential when reaching a specific membrane potential \cite{gerstner2014neuronal}. A group of models that attempt to describe action potentials as events, is the broader family of integrate-and-fire (IF) models. By multiplying equation \ref{eq:I(t)} by the resistance R, and introducing the time scale for changes in the membrane potential, $\tau_{m} = RC$ \cite{noble1966threshold}, we arrive at the expression for the leaky integrate-and-fire (LIF) model \cite{gerstner2014neuronal}: 
+
+\begin{equation}
+\tau_m \frac{\mathrm{~d} u}{\mathrm{~d} t}=-\left[u(t)-u_{\mathrm{rest}}\right]+RI(t)
+    \label{eq:LIF}
+\end{equation}
+This gives us a framework for relating the input current $I$, to the membrane potential, $u$. Once the membrane potential reaches the threshold $u_{th}$ the neuron spikes, and the trajectory is reset to the value $u_{reset}$, after each spike according to:
+\begin{center}
+    if $u(t) = u_{th}$ then $u(t+\Delta t) = u_{reset}$
+\end{center}
+Where $\Delta t$ is the bin size of the simulation. Neurons typically spike at $u_{th} =$ -55mV, before resetting to around $u_{reset} =$ -90 mV. These values are biologically plausible \cite{gerstner2014neuronal}. 
+From equation \ref{eq:LIF} we can determine $u$ as a function of time by integrating with the initial condition $u(0) = u_{rest}$. The solution over the time period of the constant input current $I_{0}$ is then:
+\begin{equation}
+    u(t) = u_{rest} + RI_{0}\left [1-\text{exp}(-\frac{t}{\tau_{m}})\right ]
+    \label{eq: solved LIF for u}
+\end{equation}
+The spike train $S(t)$ can be formally defined as the sequence of firing times $ t^{(f)}$, which is the time point of when a neuron spikes:
+\begin{equation}
+S(t)=\sum_f \delta\left(t-t^{(f)}\right)
+    \label{eq: LIF spike train definiton}
+\end{equation}
+Where $\delta (t)$ is the Dirac $\delta$-function, \newline defined by $\delta(x) = 0$ for $ x\neq 0$ and $\int_{-\infty}^{\infty} \delta(x) dx = 1$ otherwise. \newline
+\\
+The standard leaky integrate-and-fire model from equation \ref{eq:LIF} is a linear model. An example of a nonlinear model among integrate-and-fire models is the quadratic model:
+\begin{equation}
+    \tau_{m}  \frac{du}{dt} = a_{0} (u-u_{rest}) (u-u_{th}) + RI(t)
+    \label{eq:QIF}
+\end{equation}
+Where $a_{0}>0$ and $u_{th}$, the critical voltage for spike initiation, is defined to be larger than $u_{rest}$. The voltage $u$ decays to the resting potential $u_{rest}$, for $I=0$ and $ u < u_{rest}$. When $u > u_{c}$ it increases to initiate an action potential. The quadratic model tries to describe the shape of the action potential upswing, in comparison to the standard LIF model which does not. 
+\subsection{Neural firing patterns}
+Firing patterns can be quantified by how the interspike interval (ISI), which is the time elapsed between two consecutive spikes , varies. There are three main firing patterns that a neuron can exhibit. Tonic, which has regularly spaced spikes, meaning the ISI stays constant. Adapting, where the neuron displays gradually more time elapsed between spikes, so the ISI is increasing. We define a neuron with an adapting pattern as displaying spike frequency adaptation (SFA). Finally, bursting, where the neuron alternates between short spurts of very little space between spikes, and a long period with large space between spikes. 
+
+
+\subsection{Adaptation}
+
+The term adaptation refers to the to the decrease in firing rate as a function of time in response to repeated or prolonged stimulation \cite{benda2021neural}. This gives rise to an increased ISI over the course of the spike train (figure \ref{fig:ISI plot}). There are multiple mechanisms that could cause spike frequency adaptation. Influx of \ce{K+} ions caused by calcium-activated potassium channels on the cell membrane, that in turn lower the membrane potential is one example. This is due to the influx of calcium during the peak of an action potential. There also exists potassium currents that are slowly activated when depolarization occurs, leading to adaptation \cite{benda2003universal}. On the network level, Lateral and presynaptic inhibition are basic motifs contributing to neural adaptation \cite{benda2021neural}. The LIF model alone does not show adaptation in a neural spike train \cite{gerstner2014neuronal}. \begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.670\linewidth]{figures/02 Theory/ISI plot redigert.pdf}
+    \caption{ISI in ms, as a function of spike index. x-axis is the spike number, y-axis is the time difference in ms. Shows Increasing ISI for each subsequent spike, before plateauing.}
+    \label{fig:ISI plot}
+\end{figure}
+Two common approaches that try to generate SFA, is introducing an adaptation current in the LIF model \cite{gerstner2014neuronal}, or manipulating the firing threshold to increase with prolonged spiking. Manipulating the threshold can either be done through the Adaptive LIF (ALIF) model or the Multi-time scale adaptive threshold (MAT) models \cite{ganguly2024spike}.
+
+\subsubsection{LIF model with adaptation current}
+
+To include en adaptation current in the LIF model, we introduce the variable $w_{k}$ representing the adaptation current, with k indexing the spikes. We then add an adaptation term to the expression from \ref{eq:I(t)}:
+
+\begin{equation}
+    I(t) = C_{m}\frac{du}{dt} + \frac{u-u_{\text {rest }}}{R} + \sum_{k}^{}w_{k}
+    \label{eq:I(t) + w_k}
+\end{equation}
+where the last term is the sum of consecutive values of adaptation current over k spikes. Rearranging terms, makes us arrive at:
+\begin{equation}
+\tau_{m} \frac{du}{dt} = \left[u(t)-u_{\mathrm{rest}}\right] - R \sum_{k}^{}w_{k} + RI(t)
+    \label{eq:LIF A du/dt}
+\end{equation}
+The dynamics of the adaptation current $w_{k}$ can be described by:
+\begin{equation}
+\tau_k \frac{\mathrm{~d} w_k}{\mathrm{~d} t}=a_k\left(u-u_{\text {rest }}\right)-w_k+b_k \tau_k \sum_{t^{(f)}} \delta\left(t-t^{(f)}\right)
+    \label{eq: LIF A dw/dt}
+\end{equation}
+where $a_{k}$ is the coupling of membrane potential to the adaptation current. The adaptation current evolves with time constant $\tau_{k}$. When $u_{th}$ is reached at firing time $t^{(f)}$,$w_{k}$ increases by an amount $b_{k}$. An illustration of adaptation on the membrane potential and the inducing adaptation current is shown below (figure \ref{fig:example w_k}).
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures/04Theory/example w_k.png}
+    \caption{Example of adaptation current, from \cite{brette2005adaptive}. Top: Membrane potential trajectory produced by input current and adaptation current, as a function of time in ms. Shows increasing ISI for each subsequent spike. Bottom: Adaptation current, measured in nA, as a function of time in ms. Increasing adaptation current for every subsequent spike.}
+    \label{fig:example w_k}
+\end{figure}
+
+\newpage
+
+\subsubsection{Adaptive threshold models} \label{section: adaptive threshold}
+
+In the previous section we presented a model that generates adaptation in the activity of a neuron due to the presence of a slow adaptation current. However, adaptation can be modeled in other ways too. For example, a family of  IF models do not include an adaptation current, but instead seek to model the change in threshold potential. For example the adaptive LIF model \cite{ganguly2024spike}. The threshold $u_{th}$ behaves according to the equation:
+\begin{equation}
+    u_{\text {th }}(t)=u_{\text {th }}^0+\sum_f \theta_0 \exp \left[\frac{-\left(t-t^{(f)}\right)}{\tau_\theta}\right]
+    \label{eq: ALIF th}
+\end{equation}
+Where $\theta_{0}$ is the initial condition, f denotes the firing time, t is time, and $\tau_{\theta}$ is the threshold adaptation time constant. The sum is over the firing times. The Multi-time scale adaptive threshold model \cite{ganguly2024spike} has a membrane potential behaving according to the standard LIF model in \ref{eq:LIF}, but updates its threshold according to:
+\begin{equation}
+    {u}_{{\rm {th}}}(t)=\mathop{\sum}\limits_{i}H(t-{t}_{i})+{u}_{{\rm {rest}}}
+    \label{eq: MAT th}
+\end{equation}
+where $H(t)$ is described by:
+\begin{equation}
+    H(t)=\mathop{\sum }\limits_{j=1}^{L}{\alpha }_{j}{\rm {exp}}[\frac{-t}{{\tau }_{j}}]
+    \label{eq MAT H(t)}
+\end{equation}
+where L is the number of threshold time constants, $\tau_{j}$ is jth time constant $(j=1,2,...,L)$ and $\alpha_{j}$ is the weight of the jth time constant.
+
+\newpage
+\section{Modeling networks}
+
+Adaptation has been shown to possibly be a building block for generating propagation of activity in neural networks \cite{setareh2018excitable}. 
+
+
+
+
+\subsection{Supporting behavior on the time scale of seconds}
+
+The excitation chain is a proposed model for activity propagation, on the time scale of seconds. In this model shown by Setareh in 2018 \cite{setareh2018excitable}, multiple groups of neurons are connected in a chain that is bidirectional, shown below in figure \ref{fig:exc_chain}. This model demonstrates the ability to propagate activity in a feed-forward manner, without strictly feed-forward architecture. In this case, neurons are organized in assemblies with excitatory properties. When neurons in assembly 1 along the chain fire, assembly 2 receives stimulus. Assembly 2 passes on stimulus to assembly 3, and because of the bidirectional connectivity, stimulus is passed back to assembly 1 aswell. In the presence of SFA, neurons in assembly 1 are not able to reach the required threshold to fire, before the stimulus from assembly 2 has passed. This makes the signal propagate in one direction, despite the assemblies being connected in both. This model is also shown to be able to propagate the signal either backwards or in both directions, depending on the initial conditions. 
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=1.00\linewidth]{figures//04Theory/ex_excitation chain.png}
+    \caption{Example of excitation chain model, interpreted from \cite{setareh2018excitable}}
+    \label{fig:exc_chain}
+\end{figure}
+\\
+
+
+
+For modeling the neurons with implementing SFA, the authors used a current-based generalized integrate-and-fire (GIF) model \cite{harkin2021user}. This model takes the stochasticity of neurons. Real neurons have an increased probability of spiking when the membrane potential exceeds a threshold \cite{mainen1995reliability}, unlike the LIF model where a spike happens precisely when the threshold is reached. The membrane potential in the GIF model is described by:
+\begin{equation}
+C \frac{d V(t)}{d t}=-g_L\left(V(t)-E_L\right)-\sum_{i, t} \eta\left(t-\hat{t}_j\right)+I(t)
+    \label{eq:GIF}
+\end{equation}
+where $V(t)$ is the voltage at a given time, $C$ is the capacitance, $g_{L}$ is level of ease which ions can pass through the membrane when no active ion channels are involved, and $E_{L}$ is the resting membrane potential. The parameter $\eta(t)$ is the shape of the current caused by its own spikes at time $\hat{t}_{j}$. The variables $i$ and $t$ index the neuron, and time, respectively. $I(t)$ represents the synaptic input, defined by:
+\begin{equation}
+    I_i(t)=\sum_j w_{i j} \sum_j \alpha\left(t-t_j^f\right)=\sum_j w_{i j} \int_0^{\infty} \alpha(s) S_j(t-s) d s
+    \label{GIF I(t)}
+\end{equation}
+where $w_{ij}$ is the weight of the synapse between neuron j and i, $\alpha(t)$ is the shape of the post-synaptic current. $S_{j}(t)$ is the spike train of neuron j and $t_{j}^{f}$ is the firing time. Spikes are generated stochastically, by:
+\begin{equation}
+    \lambda(t)=\lambda_0 \exp \left(\frac{V(t)-V_{\mathrm{T}}(t)}{\Delta V}\right)
+    \label{eq:GIF_stochastic}
+\end{equation}
+Where $\lambda_{0}$ represents stochastic intensity at firing threshold, with a level determined by $\Delta V$. The firing threshold $V_{T}$ behaves according to:
+\begin{equation}
+    V_{\mathrm{T}}(t)=V_{\mathrm{T}}^{*}+\sum_{i<1} \gamma\left(t-i_j\right)
+    \label{eq: GIF V_t}
+\end{equation}
+with $V^{*}_{T}$ as a constant, and $\gamma(t-t_{j})$ defining the dynamic of the threshold at a given time point of spiking. 
+    
+\end{comment}
