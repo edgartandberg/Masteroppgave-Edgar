@@ -1,9 +1,9 @@
 
 
-\chapter*{A - Github repository}
+\chapter{A - Github repository}
 \addcontentsline{toc}{chapter}{\protect\numberline{}A - Github repository} 
 
-All code for simulations and latex-files used in this document are included in the Github repository linked below.
+All code for simulations and latex-files used in this document are included in the Github repository linked below. All functions used for simulations can be found in table \ref{tab:Matlab functions} below.
 
 
 \subsection*{Github repository link}
@@ -11,11 +11,44 @@ All code for simulations and latex-files used in this document are included in t
     {\scriptsize \item \url{https://github.com/edgartandberg/Modelling-adaptation-Ultraslow-oscillations.git}}
 \end{itemize}
 
+\begin{table}[ht!]
+    \centering
+    \begin{tabular}{l|l}
+    Matlab function  &  Application\\
+    \hline
+
+
+
+    LIF.m & Calculate action potentials for LIF model \\
+    Gen_Current.m & Generate current used in LIF model \\
+    network_model.m & Simulate single LIF neuron \\
+    firingrate_from_I.m & FI curve for LIF model \\
+    firingrate_from_noise.m & FI curve from noise for LIF model \\
+    firingrate_from_I.m & LIF model with SFA \\
+    adaptation_LIF_coupled.m & Generate heatmaps \\
+    singleHH.m &  Simulate single HH neuron\\
+    excitatory_HH.m &  Calculate shape of E action potentials \\ 
+    inhibitory_HH.m &  Calculate shape of E action potentials \\ 
+    singleHH_FIcurve.m &  Compute FI curve\\
+    createConnectionMatrix.m & Compute connectivity matrix \\
+    visualizeConnectivityMatrix.m & Visualize connectivity matrix \\
+    E_Sompolinsky_adaptation.m & Action potentials with adaptation \\
+    I_Sompolinsky_adaptation.m & Action potentials with adaptation \\
+    single_HH_spiketrain.m & Simulate single neuron with adaptation \\
+    Sompolinsky_Network.m & Simulate network model \\
+    rasterPlot_HH.m & Plot raster from simulation \\
+    synaptic_current.m & Synaptic current \\
+    sompolinsky_network_overcurrent.m & Sequence duration as function of input current \\
+    sompolinsky_network_overconductance.m & Sequence duration as function of conductances
+    \end{tabular}
+    \caption{Matlab functions used for all simulations}
+    \label{tab:Matlab functions}
+\end{table}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-\chapter*{B - Parameters for simulations}
+\chapter{B - Parameters for simulations}
 \addcontentsline{toc}{chapter}{\protect\numberline{}B - Parameters for simulations} 
 
 %For included tables and figures renew the numbering such that they are numbered by the appendix they are attached to and not to the conclusion chapter
@@ -33,29 +66,32 @@ All code for simulations and latex-files used in this document are included in t
         $\tau_{m}$ & ms &5 \\
         $\tau_{ref}$ & ms &40\\
         $u_{rest}$ & mV& -70\\
-        $u_{threshold}$  & mV & -55\\
+        $u_{threshold}$  & mV & -50\\
         $u_{spike}$ & mV & 20 \\ 
-        I & $\mu$A& 1.6\\
+        I & $\mu$A& 2.1\\
         R  & M$\Omega$ &10 \\
     \end{tabular}
-    \caption{Parameters for LIF model}
+    \caption{Parameters for LIF model generating action potentials}
     \label{tab:parametersLIF}
 \end{table}
+
+
+
 
 \begin{table}[ht!]
     \centering
     \begin{tabular}{llc}
         Parameter & Unit &Value\\
         \hline
-        $\tau_{m}$ & ms &20 \\
+        $\tau_{m}$ & ms &5 \\
         $\tau_{k}$  & ms &100\\
-        $a_{k}$  & nS &0.5\\
-        $b_{k}$ & pA & 5.0 \\
+        $a_{k}$  & nS & 0 \\
+        $b_{k}$ & $\mu$A & 0 - 100 \\
         $u_{reset}$ & mV & -55\\
         $u_{rest}$ & mV& -70\\
         $u_{threshold}$  & mV & -50\\
-        I & pA&65\\
-        R  & M$\Omega$ &1.0 \\
+        I & $\mu$A&0 - 5\\
+        R  & M$\Omega$ &10 \\
     \end{tabular}
     \caption{Parameters for LIF model with adaptation}
     \label{tab:parametersLIFA}
@@ -78,3 +114,118 @@ All code for simulations and latex-files used in this document are included in t
     \label{tab:parametersALIF}
 \end{table}
 
+
+\begin{table}[ht!]
+    \centering
+    \begin{tabular}{llc}
+        Parameter & Unit &Value\\
+        \hline
+        I &$\mu$A&5 \\
+        $C$  & $\mu$F/cm$^{2}$ &1\\
+        $g_{k}$  & mS / cm$^{2}$ & 10\\
+        $g_{\text{Na}}$  & mS / cm$^{2}$ & 120\\
+        $g_{\text{L}}$  & mS / cm$^{2}$ & 0.1\\
+        $u_{k} $ & mV & -70\\
+        $u_{\text{Na}} $ & mV & 55\\
+        $u_{\text{L}} $ & mV & -65\\
+    \end{tabular}
+    \caption{Parameters for HH single neuron model, excitatory neuron}
+    \label{tab:parametersHH_s_E}
+\end{table}
+
+\begin{table}[ht!]
+    \centering
+    \begin{tabular}{llc}
+        Parameter & Unit &Value\\
+        \hline
+        I &$\mu$A&5 \\
+        $C$  & $\mu$F/cm$^{2}$ &1\\
+        $g_{k}$  & mS / cm$^{2}$ & 20\\
+        $g_{\text{Na}}$  & mS / cm$^{2}$ & 120\\
+        $g_{\text{L}}$  & mS / cm$^{2}$ & 0.1\\
+        $u_{k} $ & mV & -70\\
+        $u_{\text{Na}} $ & mV & 55\\
+        $u_{\text{L}} $ & mV & -65\\
+    \end{tabular}
+    \caption{Parameters for HH single neuron model, inhibitory neuron}
+    \label{tab:parametersHH_s_I}
+\end{table}
+
+
+\begin{table}[ht!]
+    \centering
+    \begin{tabular}{llc}
+        Parameter & Unit &Value\\
+        \hline
+        I &$\mu$A&1.2 \\
+        $C$  & $\mu$F/cm$^{2}$ &1\\
+        $g_{k}$  & mS / cm$^{2}$ & 20\\
+        $g_{\text{Na}}$  & mS / cm$^{2}$ & 120\\
+        $g_{\text{A}}$  & mS / cm$^{2}$ & 60\\
+        $g_{\text{NaP}}$  & mS / cm$^{2}$ & 0.5\\
+        $g_{\text{L}}$  & mS / cm$^{2}$ & 0.1\\
+        $g_{\text{z}}$  & mS / cm$^{2}$ & 10\\
+        $u_{k} $ & mV & -70\\
+        $u_{\text{Na}} $ & mV & 55\\
+        $u_{\text{A}} $ & mV & -75\\
+        $u_{\text{L}} $ & mV & -65\\
+        $\tau_{z}$ & ms & 60 \\
+        $\tau_{b}$ & ms & 10 \\
+    \end{tabular}
+    \caption{Parameters for HH single neuron model with adaptation, excitatory neuron}
+    \label{tab:parametersHH_adaptation_E}
+\end{table}
+
+\begin{table}[ht!]
+    \centering
+    \begin{tabular}{llc}
+        Parameter & Unit &Value\\
+        \hline
+        I &$\mu$A&1.2 \\
+        $C$  & $\mu$F/cm$^{2}$ &1\\
+        $g_{k}$  & mS / cm$^{2}$ & 20\\
+        $g_{\text{Na}}$  & mS / cm$^{2}$ & 120\\
+        $g_{\text{A}}$  & mS / cm$^{2}$ & 40\\
+        $g_{\text{NaP}}$  & mS / cm$^{2}$ & 0.2\\
+        $g_{\text{L}}$  & mS / cm$^{2}$ & 0.1\\
+        $g_{\text{z}}$  & mS / cm$^{2}$ & 0\\
+        $u_{k} $ & mV & -70\\
+        $u_{\text{Na}} $ & mV & 55\\
+        $u_{\text{A}} $ & mV & -75\\
+        $u_{\text{L}} $ & mV & -65\\
+        $\tau_{z}$ & ms & 60 \\
+        $\tau_{b}$ & ms & 10 \\
+    \end{tabular}
+    \caption{Parameters for HH single neuron model with adaptation, inhibitory neuron}
+    \label{tab:parametersHH_adaptation_I}
+\end{table}
+
+
+
+\begin{table}[]
+    \centering
+    \begin{tabular}{llc}
+        Parameter & Unit &Value\\
+        \hline
+    I$_{E}$ & $\mu$A  & 10.0 \\
+    I$_{I}$ & $\mu$A  & 0.0 \\
+    $C$  & $\mu$F/cm$^{2}$ &1\\
+    $g_{k,E}$  & mS / cm$^{2}$ & 10\\
+    $g_{k,I}$  & mS / cm$^{2}$ & 20\\
+    $g_{\text{Na}}$  & mS / cm$^{2}$ & 120\\
+    $g_{\text{A}}$  & mS / cm$^{2}$ & 40\\
+    $g_{\text{NaP}}$  & mS / cm$^{2}$ & 0.2\\
+    $g_{\text{L}}$  & mS / cm$^{2}$ & 0.1\\
+    $g_{\text{z}}$  & mS / cm$^{2}$ & 0\\
+    $g_{e}$  & mS / cm$^{2}$ & 0.3\\
+    $g_{i}$  & mS / cm$^{2}$ & 0.0002\\
+    $u_{k} $ & mV & -70\\
+    $u_{\text{Na}} $ & mV & 55\\
+    $u_{\text{A}} $ & mV & -75\\
+    $u_{\text{L}} $ & mV & -65\\
+    $\tau_{z}$ & ms & 60 \\
+    $\tau_{b}$ & ms & 10 \\   
+    \end{tabular}
+    \caption{Parameters for HH network model}
+    \label{tab:HH_raster}
+\end{table}

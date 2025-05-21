@@ -1,6 +1,6 @@
 %equations, bib. \\
 
-Theory for modeling single neurons, with and without adaptation for the LIF model can be found in the supplementary material (reference).
+Theory for modeling single neurons, with and without adaptation for the LIF model can be found in the supplementary material in the theory section (reference).
 
 
 \section{The Hodgkin-Huxley model}
@@ -21,7 +21,7 @@ The current for the sodium channel is given by:
     I_{\text{Na}}=g_{\text{Na}}m^{3}h(u-u_{\text{Na}})
         \label{eq: sodium current}
 \end{equation}
-Where $g_{\text{Na}}$ is the maximum conductance for the sodium channel, $m$ and $h$ are the gating variables, $u$ is the total voltage across the cell membrane and $E_{Na}$ is the reversal potential. The dynamics of the gating variables m and h are described by:
+Where $g_{\text{Na}}$ is the maximum conductance for the sodium channel, $m$ and $h$ are the gating variables, $u$ is the total voltage across the cell membrane and $u_{Na}$ is the reversal potential. The dynamics of the gating variables m and h are described by:
 \begin{equation}
     \frac{d m}{d t}=\alpha_m(u)(1-m)-\beta_m(u) m\\
         \label{eq: dm/dt}
@@ -50,7 +50,7 @@ The current for the potassium channel is given by:
     I_{\text{K}}=g_{\text{K}}n^{4}(u-u_{\text{K}})
     \label{eq: potassium current}
 \end{equation}
-Where $g_{\text{K}}$ is the maximum conductance for the sodium channel, $n$ is the gating variable, $u$ is the total voltage across the cell membrane and $E_{K}$ is the reversal potential. The gating variable $n$ is described by: 
+Where $g_{\text{K}}$ is the maximum conductance for the sodium channel, $n$ is the gating variable, $u$ is the total voltage across the cell membrane and $u_{K}$ is the reversal potential. The gating variable $n$ is described by: 
 \begin{equation}
     \frac{d n}{d t}= \alpha_{n}(u)(1-n)-\beta_{n}(u) n
     \label{eq: dn/dt}
@@ -74,7 +74,7 @@ The leak current is given by:
     I_{\text{L}}=g_{\text{L}}(u-u_{\text{L}})
     \label{eq: Leak current}
 \end{equation}
-Where $g_{\text{L}}$ is a voltage-independent conductance $g_{\text{L}} = 1/R$, $u$ is the total voltage across the cell membrane and $E_{L}$ is the reversal potential. 
+Where $g_{\text{L}}$ is a voltage-independent conductance $g_{\text{L}} = 1/R$, $u$ is the total voltage across the cell membrane and $u_{L}$ is the reversal potential. 
 \newpage
 The equation governing the total ionic current is then:
  
@@ -87,6 +87,8 @@ Where the sum i runs over all ion channels. From this we arrive at the equation 
      I = I_{C} +  \sum_{k}^{}I_{k}
     \label{eq: HH current}
  \end{equation}So far we have described the equations governing the standard Hodgkin-Huxley model. In the present work we adopt three additional currents to describe the dynamics of the membrane potential, from Sompolinsky et al. \cite{hansel199813}. These are the A-current $I_{A}$, the persistent sodium current $I_{NaP}$ and the slow potassium current $I_{z}$.
+
+
 
 \subsection{A-Current}
 The A-current $I_{A}$ is described by:
@@ -123,6 +125,10 @@ Where $g_{NaP}$ is the maximum conductance for the Persistent Sodium Current, an
 \subsection{Slow Potassium Current}
 The Slow potassium current $I_{z}$ is described by:
 \begin{equation}
+    I_{z} = g_{z}z(u-u_{k})
+\end{equation}
+Where $g_{z}$ is the maximum conductance for the slow potassium current, and z is described by:
+\begin{equation}
     \frac{dz}{dt} = \frac{z_{\infty}(u)-z}{\tau_{z}}
      \label{eq: dz/dt}
 \end{equation}
@@ -131,6 +137,9 @@ Where the time constant $\tau_{z}$ is set to 60 msec and z is the activation var
     z_{\infty}(u) = \frac{1}{1+e^{(-0.7(u+70))}}
      \label{eq: z_infty}
 \end{equation}
+
+
+
 
 \section{Neuronal communication}
 
@@ -162,18 +171,19 @@ Where $\tau$ is the time constant of the synaptic response.
 \newpage
 \subsection{Networks of neurons}
 By itself a single neuron is not intelligent. But a
-vast network of neurons can think, feel, remember, perceive, and generate the many remarkable
-phenomena that are collectively known as the mind \cite{kandel2000principles}. A widely understood model for organization of neurons in a network is the synfire chain \cite{abeles1991corticonics}. The synfire chain consists of unidirectionally connected assemblies of neurons, making up a feed-forward architecture \cite{setareh2018excitable}. Rate propagation models have also been studied \cite{kumar2010spiking}, where fluctuations of the firing rate is propagated instead of spikes, also with a feed-forward structure. Recent work has shown a model known as the excitation chain \cite{setareh2018excitable}, without a feed-forward architecture and neural assemblies connected bidirectionally. The excitation chain model, is supported by the fact that the same stimulus usually stimulates the same set of neurons each time, and thus forming the basis for the concept of neural assemblies \cite{gerstein1989neuronal}. 
+vast network of neurons can think, feel, remember, perceive, and generate the many remarkable phenomena that are collectively known as the mind \cite{kandel2000principles}. A widely understood model for organization of neurons in a network is the synfire chain \cite{abeles1991corticonics}. The synfire chain consists of unidirectionally connected assemblies of neurons, making up a feed-forward architecture \cite{setareh2018excitable}. Rate propagation models have also been studied \cite{kumar2010spiking}, where fluctuations of the firing rate is propagated instead of spikes, also with a feed-forward structure. Recent work has shown a model known as the excitation chain \cite{setareh2018excitable}, without a feed-forward architecture and neural assemblies connected bidirectionally. The excitation chain model, is supported by the fact that the same stimulus usually stimulates the same set of neurons each time, and thus forming the basis for the concept of neural assemblies \cite{gerstein1989neuronal}. 
 
 \section{Oscillations and sequences}
 Brain rythms, or oscillations, are periodically fluctuating waves of neuronal activity, that can be observed using LFP recordings \cite{colgin2016rhythms}. The activity is caused by successive neurons spiking, and can be sorted such that the oscillations appear as a repeating sequence on a spike raster plot, as seen in the example in figure \ref{fig:example raster} below. The neurons are not sorted according to anatomical proximity, but rather according to the correlation to another cells activity \cite{gonzalo2024minute}. The power spectral density (PSD) on the autocorrelation of a cells activity can be calculated to find the frequency of the oscillation.
-
 \begin{figure}[ht!]
     \centering
     \includegraphics[width=0.70\linewidth]{figures//02 Theory/example raster sompolinsky.pdf}
     \caption{Example of raster plot displaying oscillatory sequences, interpreted from \cite{hansel199813}. Cell number on the y-axis and time in ms on x-axis. Every black dot represents a spike for the corresponding neuron.}
     \label{fig:example raster}
 \end{figure}
+\\ 
+\\
+As mentioned in the introduction, oscillations can occur at numerous frequencies, with the most prominent being theta (6-9 Hz) \cite{quirk2021precisely}, gamma (40–100 Hz) \cite{chrobak1998gamma}, and ultraslow (< 0.1 Hz) oscillations \cite{gonzalo2024minute}. Theta rythms have been observed in a number of different species, including humans \cite{ekstrom2005human}. Theta rythms seems to have an important role in memory and learning. Evidence has been provided to support the theory of the theta rythms relation to mnemonic task performance \cite{colgin2016rhythms},\cite{macrides1982temporal}. Gamma rythms encompass a large range of frequencies compared to other rythms, and are observed in multiple brain regions both during awake and sleeping states \cite{buzsaki1983cellular}, \cite{buzsaki2012mechanisms}. Gamma rythms have been further stratified into 'slow gamma' and 'fast gamma' depending on which end of the spectrum the activity is observed \cite{colgin2016rhythms}. Gamma oscillations may seem to have a functional role in several hippocampal operations, such as cell grouping, dynamic routing, and memory \cite{colgin2010gamma}. Ultraslow oscillations have been observed in the MEC of rodents, the monkey visual cortex, and humans \cite{gonzalo2024minute}, \cite{leopold2003very}, \cite{aghajan2023minute}. These slower rythms seem to be able to coordinate oscillations at other frequencies \cite{colgin2016rhythms}.
 
 \begin{comment}
 \section{Modeling single neurons}

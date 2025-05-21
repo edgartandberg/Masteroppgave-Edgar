@@ -1,7 +1,7 @@
 
 \section{Characterization of LIF model}
 
-The leaky integrate-and-fire (LIF) model can be used to simulate a single neurons dynamics from a given input current. To be able to examine what influences the time scale of activity in neural populations, we first seek to characterize our LIF model, how the model can be used to simulate a firing pattern with spike frequency adaptation (SFA), as well as how the different parameters in the LIF model affect the time scale of the activity. 
+The leaky integrate-and-fire (LIF) model can be used to simulate a single neuron dynamics for a given input current. To be able to examine what influences the time scale of activity in neural populations, we first seek to characterize the LIF model, how the model can be used to simulate a firing pattern with spike frequency adaptation (SFA), as well as how the different parameters in the LIF model affect the time scale of the activity. The time scale of the activity for single neurons we define as how fast the neuron is firing, measured by the firing rate of a single neuron. The time scale of the activity in a network of neurons we define as how fast the activity propagates in a network, measured by the duration of oscillatory sequences. 
 
 
 
@@ -9,7 +9,7 @@ The leaky integrate-and-fire (LIF) model can be used to simulate a single neuron
 
 \newpage
 
-\subsection{Characterization of firing rate as a function of the input current} \label{The firing rate increases as a function of input current} We first want to examine the input current and its relation to the firing pattern for our LIF model. To do this we used the equations \ref{eq:LIF A du/dt} and \ref{eq: LIF A dw/dt} for the model. We simulated at an input current not sufficient for inducing action potentials, as seen in figure \ref{fig:plot 1-3}, panel a, bottom. The current injected is seen in panel a, top. We next injected enough input current to induce action potentials, as seen in \ref{fig:plot 1-3} panel b. As shown, the model produces action potentials for the entire duration of the input current. Parameters used for this model are shown in (reference). To characterize how the firing rate changes for an increasing input current, we simulated the same single-neuron model over a range of input currents and measured the firing rate for each simulation. We then plotted the firing rates as a function of the current, to plot the models FI curve. We can observe in \ref{fig:plot 1-3} panel c, that the firing rate increases with the input current, once it first reaches a sufficient input current. Once the input current reaches a level of about 40 pA, the neuron displays action potentials. We next added noise to the input current according to the description in (reference). As observed in \ref{fig:plot 4-5} panel a, the noisy input (top) produces action potentials (bottom) when the noise is sufficient to surpass the firing threshold. To better grasp the response of the model to noise, we simulated the single neuron for a range of noise amplitude from 0 to 300. As shown in \ref{fig:plot 4-5} panel b, the firing rate only fluctuates between  $4.6 \cdot 10^{-3}$ and $4.6 \cdot 10^{-3}$ Hz. From this we can conclude that the models firing rate in this state does not change a noteworthy amount, even in the presence of large amounts of noise. Parameters for the simulations in presence of noise can be found in (reference).
+\subsection{Characterization of firing rate as a function of the input current} \label{The firing rate increases as a function of input current} We first want to examine the input current and its relation to the firing pattern for our LIF model. The equations used are further explained in the methods section. We simulated at an input current not sufficient for inducing action potentials, as seen in figure \ref{fig:plot 1-3}, panel a, bottom. The injected current is seen in panel a, top. We next injected enough input current to induce action potentials, as seen in \ref{fig:plot 1-3} panel b. As shown, the model produces action potentials for the entire duration of the input current. Parameters used for this model are shown in \ref{tab:parametersLIF}. To characterize how the firing rate changes for an increasing input current, we simulated the same single-neuron model over a range of input currents and measured the firing rate for each simulation. We then plotted the firing rates as a function of the current, to plot the models Frequency-input (FI) curve. This curve displays the output in firing rate, for a range of input currents. We can observe in \ref{fig:plot 1-3} panel c, that the firing rate increases with the input current, once it first reaches a sufficient input current. Once the input current reaches a level of 2.1 $\mu$A, the neuron displays action potentials. We next added noise to the input current according to the description in the methods section. As observed in \ref{fig:plot 4-5} panel a, the noisy input (top) produces action potentials (bottom) when the noise is sufficient to surpass the firing threshold. To better grasp the response of the model to noise, we simulated the single neuron for a range of noise amplitude from 0 to 6 $\mu$A. As shown in \ref{fig:plot 4-5} panel b, the firing rate increases as a function of the noise amplitude. From this we can conclude that the models firing rate in this state is influenced to a large degree by the noise added. We can also see this in figure \ref{fig:plot 4-5} where the input current of 2 $\mu$A is just below what is sufficient to fire, the noise fluctuating is enough to push the input above the threshold and generate spikes. 
 
 
 %% same as above, not presenting things as new
@@ -17,7 +17,7 @@ The leaky integrate-and-fire (LIF) model can be used to simulate a single neuron
 \begin{figure}[]
     \centering
     \includegraphics[width=1.0\linewidth]{figures//05results/LIF/plot1-3.pdf}
-    \caption{\textbf{The LIF model needs sufficient input current to fire.} \textbf{a},  Input current (top) and produced membrane potential (bottom) under conditions insufficient to generate action potentials. \textbf{b}, as in a, but with sufficient input current to generate action potentials. \textbf{c}, Firing rate as a function of input current, simulated from 0.5 to 75 pA.}
+    \caption{\textbf{The LIF model needs sufficient input current to fire.} \textbf{a},  Input current of 2.1 $\mu$A (top) and produced membrane potential (bottom) under conditions sufficient to generate action potentials. \textbf{b}, as in a, but with insufficient input current (1.6 $\mu$A) to generate action potentials. \textbf{c}, Firing rate as a function of input current, simulated from 0 to 5 $\mu$A.}
     \label{fig:plot 1-3}
 \end{figure}
 
@@ -26,7 +26,7 @@ The leaky integrate-and-fire (LIF) model can be used to simulate a single neuron
 \begin{figure}
     \centering
     \includegraphics[width=1.0\linewidth]{figures//05results//LIF/plot4-5.pdf}
-    \caption{\textbf{The LIF model generates action potentials in the presence of noise.} \textbf{a}, Noisy input current (top) and produced membrane potential (bottom) in presence of noise. \textbf{b}, Firing rate as a function of noise amplitude, showing the model stability in the presence of large amounts of noise.}
+    \caption{\textbf{The LIF model generates action potentials in the presence of noise.} \textbf{a}, Noisy input current of 2 $\mu$A (top) and produced membrane potential (bottom) in presence of noise. Noise added by drawing randomly from the standard normal distribution. scaled at a value of 0.08 $\mu$A \textbf{b}, Firing rate as a function of noise amplitude, showing the increase in firing rate when increasing the noise from 0 to 6 $\mu$A}
     \label{fig:plot 4-5}
 \end{figure}
 
@@ -34,20 +34,20 @@ The leaky integrate-and-fire (LIF) model can be used to simulate a single neuron
 
 \section{Characterization of firing of LIF models in the presence of adaptation}
 
-After characterizing the LIF model for a tonic pattern, we next sought to characterize the model for a firing pattern displaying spike-frequency adaptation (SFA), as well as characterizing the response of the firing rate to adaptation. From this we can examine how the time scale of the activity is influenced by adaptation. Adaptation arises when the frequency of spikes does not stay constant, but spikes arrive at a slower and slower rate over the simulation. This can be characterized by measuring the inter-spike interval (ISI), which is the amount of time that passes between each subsequent spike. In the presence of adaptation, the ISI is monotonically increasing with every spike. To achieve adaptation, we added an adaptation current to the LIF model, according to the description in the methods (reference). This current partially inhibits the input current, and increases in amplitude with every spike. Therefore, for every spike, the input current will be suppressed more and more. To characterize how an adaptive firing pattern influences the time scale for a single neuron, we simulated a neuron displaying SFA with our LIF model. The parameters for the simulation can be found in (reference). The resulting membrane potential can be seen in figure \ref{fig:plot 6-7}, panel a (top), in black. The increasing adaptation current can be seen in orange, with its corresponding axis on the right. The input current driving the membrane potential can be seen in panel a (middle) and the corresponding time interval between successive spikes, the ISI, can be seen in panel a (bottom). From the figure we can see that over the simulation, the ISI is increasing, which means the action potentials are occurring further apart in time. This shows that the model displays SFA. 
+After characterizing the LIF model for a tonic pattern, and the LIF model in presence of noise, we next sought to characterize the model for a firing pattern displaying spike-frequency adaptation (SFA). From this we can examine how the time scale of the activity is influenced by adaptation. Adaptation arises when the frequency of spikes does not stay constant, but spikes arrive at a slower and slower rate over the simulation. This can be characterized by measuring the inter-spike interval (ISI), which is the amount of time that passes between each subsequent spike. In the presence of adaptation, the ISI is monotonically increasing with every spike. To achieve adaptation, we added an adaptation current to the LIF model, according to the description in the methods (reference). This current partially inhibits the input current, and increases in amplitude with every spike. Therefore, for every spike, the total input current will be suppressed more and more. To characterize how an adaptive firing pattern influences the time scale for a single neuron, we simulated a neuron displaying SFA with our LIF model. The parameters for the simulation can be found in (reference). The resulting membrane potential can be seen in figure \ref{fig:plot 6-7}, panel a (top), in black. The increasing adaptation current can be seen in orange, with its corresponding axis on the right. The input current driving the membrane potential can be seen in panel a (middle) and the corresponding time interval between successive spikes, the ISI, can be seen in panel a (bottom). From the figure we can see that over the simulation, the ISI is increasing, which means the action potentials are occurring further apart in time. This shows that the model displays SFA. 
 
 \newpage
 
 \subsection{Adaptation gain affects dynamics of firing rate, for LIF model with adaptation current}
 
-To understand the effect of the adaptation gain on the time scale of the response, we sought to determine the influence the current has on the firing rate for a neuron, for different values of adaptation gain. We plotted the FI curve for four different values of adaptation gain, 5, 25, 40 and 60. We can see in \ref{fig:plot 6-7} panel b, that the response of the firing rate to the current, is slower for increased adaptation gain. We can also see that current doesnt lead to firing until 48 pA, compared to 40 pA for the simulation without adaptation. This shows that the time scale of the response for a LIF neuron is influenced by the adaptation gain. The parameters for the simulation can be found in (reference).
+To understand the effect of the adaptation gain on the time scale of the response, we sought to determine the influence the current has on the firing rate for a neuron, for different values of adaptation gain. We plotted the FI curve for four different values of adaptation gain, 0, 2 $\mu$A, 10 $\mu$A and 100 $\mu$A. We can see in \ref{fig:plot 6-7} panel b, that the response of the firing rate to the current, is slightly slower for increased adaptation gain. We can also see that current for all values of adaptation gain does not lead to firing until 2.1 $\mu$A, like for the simulation without adaptation. This shows that the time scale of the response for a LIF neuron is influenced by the adaptation gain, because of the model firing later and the FI curve shows lower firing rates, for the same inputs. The parameters for the simulation can be found in \ref{tab:parametersLIFA}.
 %%%%%%%%%%%%% W noise
 
 
  \begin{figure}[htbp!]
     \centering
     \includegraphics[width=1.0\linewidth]{figures//05results//LIF/plot6-7.pdf}
-    \caption{The LIF model simulates a neuron displaying SFA. \textbf{a}, Membrane potential and adaptation current for neuron displaying SFA (top). Action potentials not displayed with spike for depolarization. Input current (middle) Interspike interval for action potentials (bottom). \textbf{b}, Firing rate as a function of Input Current, for 4 different values of adaptation gain. }
+    \caption{The LIF model simulates a neuron displaying SFA. \textbf{a}, Membrane potential and adaptation current for neuron displaying SFA (top). I = 2.1 $\mu$A, $b_{k}$ = 1 $\mu$A. Action potentials not displayed with spike at firing. Input current (middle) Interspike interval for action potentials (bottom). \textbf{b}, Firing rate as a function of Input Current, for 4 different values of adaptation gain. }
     \label{fig:plot 6-7}
 \end{figure}
 
@@ -62,7 +62,7 @@ To understand the effect of the adaptation gain on the time scale of the respons
 
 \subsection{Characterizing parameters affecting firing rate in LIF model in presence of adaptation}
 
-As it seems the adaptation gain has an influence on the time scale in the LIF model, we want to further generalize and characterize this. To understand the this further, we would like to compare the difference between the parameters that define the adaptation current, over multiple values. We did this by first simulating a single neuron model over multiple values of adaptation gain, as well as adaptation coupling. From the results we built a heatmaps showing the change in these two parameters on the firing rate, described by a color gradient, as shown below in \ref{fig:Heatmaps}, panel a. We can see that the change along the horizontal axis, which characterizes the change in adaptation coupling, has a much greater influence on the firing rate, and therefore the time scale, than the adaptation gain. We underwent the same characterization for the adaptation current time constant. As shown below in \ref{fig:Heatmaps}, panel b, the time constant also has a much larger effect on the firing rate than the adaptation gain. From this we can conclude that the parameters in the LIF model with an adaptation current that are most influential on the time scale of the activity, are the time constant and the adaptation coupling. 
+As it seems the adaptation gain has an influence on the time scale in the LIF model, we want to further generalize and characterize this. To understand this further, we would like to compare the difference between the parameters that define the adaptation current, over multiple values. We did this by first simulating a single neuron model over multiple values of adaptation gain, as well as adaptation coupling. From the results we made heatmaps showing the change in these two parameters on the firing rate, described by a color gradient, as shown below in \ref{fig:Heatmaps}, panel a. We can see that the change along the horizontal axis, which characterizes the change in adaptation coupling, has a much greater influence on the firing rate, and therefore the time scale, than the adaptation gain. We underwent the same characterization for the adaptation current time constant. As shown below in \ref{fig:Heatmaps}, panel b, the time constant also has a much larger effect on the firing rate than the adaptation gain. From this we can conclude that the parameters in the LIF model with an adaptation current that are most influential on the time scale of the activity, are the adaptation time constant and the adaptation coupling. 
 
 
 
@@ -71,7 +71,7 @@ As it seems the adaptation gain has an influence on the time scale in the LIF mo
 \begin{figure}
     \centering
     \includegraphics[width=0.8\linewidth]{figures//05results//LIF/heatmaps.pdf}
-    \caption{\textbf{Heatmaps for adaptation gain, adaptation coupling and time constant}. \textbf{a}, Heatmap for firing rate for multiple values of adaptation coupling $a_{k}$ measured in nS, from 0 nS to 60 nS, and adaptation gain $b_{k}$ measured in pA, ranging from -5 pA to 5 pA. Firing rate is color coded from red (low) to yellow (high), and indicated in the colorbar on the right, measured in Hz. Shows that $a_{k}$ has large influence on firing rate. \textbf{b}, Heatmap for firing rate for multiple values of adaptation coupling $a_{k}$ measured in nS, from 0 nS to 60 nS, and time constant for membrane potential $\tau_{m}$ measured in ms, ranging from 0 ms to 120 ms. Firing rate is color coded as in a, and indicated in the colorbar on the right, measured in Hz. Shows that $\tau_{m}$ has large influence on firing rate.}
+    \caption{\textbf{Heatmaps for adaptation gain, adaptation coupling and adaptation time constant}. \textbf{a}, Heatmap for firing rate for multiple values of adaptation coupling $a_{k}$ measured in S, from 0 nS to 10 nS, and adaptation gain $b_{k}$ measured in A, ranging from 0 $\mu$A to 5 $\mu$A.  Firing rate is color coded from red (low) to yellow (high), and indicated in the colorbar on the right, measured in Hz. Shows that $a_{k}$ and $b_{k}$ has influence on firing rate. \textbf{b}, Heatmap for firing rate for time constant of adaptation current $\tau_{k}$ measured in ms, ranging from 10 to 100 ms, and adaptation gain $b_{k}$ measured in A, ranging from 0 $\mu$A to 5 $\mu$A. Firing rate is color coded as in a, and indicated in the colorbar on the right, measured in Hz. Shows that $\tau_{k}$ and $b_{k}$ has influence on firing rate.}
     \label{fig:Heatmaps}
 \end{figure}
 
@@ -83,15 +83,16 @@ As it seems the adaptation gain has an influence on the time scale in the LIF mo
 \subsection{Characterizing noise with adaptation in the LIF model}
 
 
- We next seek to understand the interplay between adaptation and noise, since adaptation can coexist with noise \cite{gerstner2014neuronal}. To do this, we simulated for a LIF neuron in the same manner as figure \ref{fig:plot 6-7}, but with added noise as described in (reference). We can see in figure \ref{fig:plot8-9} that the adaptation current has a sharper rise and a higher peak at around 25 pA. This reflects in the firing rate, as the simulation with noise seems to spike more often and then in turn, increase the adaptation current even further. From this we can deduce that added noise to the LIF single neuron model can seem to increase the firing rate of the neuron, when simulating for the same parameters over the same time length. This can in turn influence the time scale of the activity. We know that the adaptation gain can influence the time scale of the single-neuron activity, as shown in figure \ref{fig:plot 6-7}. We now want to characterize the influence of adaptation gain on the time scale, and its interplay with increasing amounts of noise. To do this we simulate a single neuron with the LIF model for three values of adaptation gain, over a range of noise amplitude from 0 to 300. We then plotted the firing rates for the three values of adaptation gain, as a function of the noise amplitude. This is shown in figure \ref{fig:r(t)_noise} below. We can see from the figure that like for 0 adaptation gain, the firing rate for the two other values font fluctuate a considerable amount, even for large amounts of noise. For $b_k = 5$ the firing rate stays between $3.8 \cdot 10^{-3}$ and $4.0 \cdot 10^{-3}$ Hz.  For $b_k = 25$ the firing rate stays between $3.3 \cdot 10^{-3}$ and $3.5 \cdot 10^{-3}$ Hz. We can see like before, that the firing rates are lower the bigger the adaptation gain. We observe for our model that the adaptation gain influences the time scale of the activity, even in the presence of noise.
+ We next seek to understand the interplay between adaptation and noise, since adaptation can coexist with noise \cite{gerstner2014neuronal}. To do this, we simulated for a LIF neuron in the same manner as figure \ref{fig:plot 6-7}, but with added noise as described in (reference). We can see in figure \ref{fig:plot8-9} that the adaptation current peaks at 7.5 $\mu$A, compared to without noise where the adaptation peaks at 10 $\mu$A . This reflects in the firing rate, as the simulation with noise seems have a lower firing rate for all values of noise, as seen later in figure \ref{fig:plot8-9} panel b. We also can see that the ISI doesnt have as clear of an increasing trend as a function of the spike index, as without noise. We know that the adaptation gain can influence the time scale of the single-neuron activity, as shown in figure \ref{fig:plot 6-7}. We now want to characterize the influence of adaptation gain on the time scale, and its interplay with increasing amounts of noise. To do this we simulated a single neuron with the LIF model for four values of adaptation gain, over a range of noise amplitude from 0 to 5 $\mu$A. We then plotted the firing rates for the four values of adaptation gain, as a function of the noise amplitude. This is shown in figure \ref{fig:plot8-9} b, below. For $b_k = 1 
+\mu$A the firing rate increases as a function of the noise ampliutude, as is the case with the other values of adaptation gain as well. We can still see that for the higher values of adaptation gain, the same input current gives a smaller response in the output firing rate. We observe for our model that the adaptation gain influences the time scale of the activity, even in the presence of noise.
 
 
  %% firing rate for noise amplitude, 3 values of adaptation gain
 
 \begin{figure}[ht!]
     \centering
-    \includegraphics[width=1.0\linewidth]{figures//05results//LIF/plot8-9.pdf}
-    \caption{As figure \ref{fig:plot 6-7} a, with noise.}
+    \includegraphics[width=0.75\linewidth]{figures//05results//LIF/plot8-9.pdf}
+    \caption{ \textbf{a}, As figure \ref{fig:plot 6-7} a, with noise. \textbf{b}, Firing rate measured in Hz, as function of noise on step input current of 2.1 $\mu$A with firing threshold $u_{th}$ = -50 mV. Simulated by LIF model with adaptation current, for different values of adaptation gain $b_{k}$, measured in A. Blue: $b_{k}$ = 0. Red: $b_{k}$ = 1.0 $\mu$A. Yellow: $b_{k}$ = 3.0 $\mu$A. Purple: $b_{k}$ = 5.0 $\mu$A. Shows that $b_{k}$, but not the amplitude of noise plays a key role in the firing rate.}
     \label{fig:plot8-9}
 \end{figure}
 
@@ -100,13 +101,6 @@ As it seems the adaptation gain has an influence on the time scale in the LIF mo
 
 \newpage
 
-\begin{figure}[ht!]
-    \centering
-    \includegraphics[width=0.85\linewidth]{figures/05results/AdEx/r(t) as function of noise.pdf}
-    \caption{Firing rate measured in Hz, as function of noise on step input current of 65 pA with firing threshold $u_{th}$ = -50 mV. Simulated by LIF model with adaptation current, for different values of
-adaptation gain $b_{k}$, measured in pA. Blue: $b_{k}$ = 0. Red: $b_{k}$ = 5. Yellow: $b_{k}$ = 25. Shows that $b_{k}$, but not the amplitude of noise plays a key role in the firing rate.}
-    \label{fig:r(t)_noise}
-\end{figure}
 
 
 %% whats the interaction between noise and adaptation, does anything change? With noise. Change the question
@@ -121,7 +115,7 @@ adaptation gain $b_{k}$, measured in pA. Blue: $b_{k}$ = 0. Red: $b_{k}$ = 5. Ye
 
 \section{Characterization of the Hodgkin-Huxley model}
 
-The Hodgkin-Huxley (HH) model is in contrast to the rate-based LIF model, conductance-based \cite{gerstner2014neuronal}, and more adept at capturing the entire dynamic of the action potential. We sought to investigate the questions that arose for the LIF model, in regards to the HH model. We wanted to characterize the response of the model to input current, the influence of noise, and what effects the time scale of the response.
+The Hodgkin-Huxley (HH) model is in contrast to the rate-based LIF model, conductance-based \cite{gerstner2014neuronal}, and more adept at capturing the entire dynamic of the action potential. We wanted to characterize the response of the model to input current, the influence of noise, and what effects the time scale of the response.
 
 \subsection{Characterization of firing rate as a function of the
 input current}
@@ -133,7 +127,7 @@ sufficient to induce action potentials (\ref{fig:plot10-11}, panel a), as well a
 \begin{figure}
     \centering
     \includegraphics[width=0.8\linewidth]{figures//05results//HH single/single HH characterization.pdf}
-    \caption{\textbf{Characterization of single HH neuron model.} \textbf{a}, input current (top) and the resulting membrane potential (bottom) showing a tonic spiking pattern when the neuron receives input. \textbf{b}, FI-curve for our single neuron model, showing a type 2 discontinuous input-output function.}
+    \caption{\textbf{Characterization of single HH neuron model.} \textbf{a}, input current (top) of 5 $\mu$A and the resulting membrane potential (bottom) showing a tonic spiking pattern when the neuron receives input. \textbf{b}, FI-curve for our single neuron model, showing a type 2 discontinuous input-output function.}
     \label{fig:plot10-11}
 \end{figure}
 
@@ -144,7 +138,7 @@ sufficient to induce action potentials (\ref{fig:plot10-11}, panel a), as well a
 
 \section{Characterization of HH network}
 
-After characterizing what influences the time scale on the single neuron level, we seek to understand what can influence the time scale when simulating a network of neurons, and more specifically, a network displaying sequential activity. After we have characterized the HH model for a single neuron, we sought to apply the same characterization to the two types of neurons we will use to build the network, excitatory and inhibitory. The parameters for the two types are described in (reference). The simulations for the excitatory neuron is shown below in figure \ref{fig:plot12-14} panel a, and for the inhibitory neuron in panel b. We see that the simulation on top in both panels, with $ 1\, \mu\text{A} / \text{cm}^2$ of input current does not induce spiking. We can see in the bottom part of both panels, an input of $ 5\, \mu\text{A} / \text{cm}^2$ generates a tonic spiking pattern. We next simulated the two types of neurons over a range of input, and calculated the corresponding firing rates to examine the input-output relationship and how the input current influences the time scale of the response. This is shown below in figure \ref{fig:plot12-14} panel c. We can see that the excitatory neuron starts to exhibit spiking at just above $ 1\, \mu\text{A} / \text{cm}^2$, while the inhibitory neuron model doesnt generate action potentials before $ 2.5\, \mu\text{A} / \text{cm}^2$. In turn, the discontinuity is larger than for the excitatory neuron. The gating variables for the different types are shown in the supplemental material in (reference).
+After characterizing what influences the firing rate on the single neuron level, we seek to understand what can influence the time scale when simulating a network of neurons, and more specifically, a network displaying sequential activity. After we have characterized the HH model for a single neuron, we sought to apply the same characterization to the two types of neurons we will use to build the network, excitatory and inhibitory. The parameters for the two types are described in tables \ref{tab:parametersHH_s_E} and \ref{tab:parametersHH_s_I}. The simulations for the excitatory neuron is shown below in figure \ref{fig:plot12-14} panel a, and for the inhibitory neuron in panel b. We see that the simulation on top in both panels, with $ 1\, \mu\text{A} / \text{cm}^2$ of input current does not induce spiking. We can see in the bottom part of both panels, an input of $ 5\, \mu\text{A} / \text{cm}^2$ generates a tonic spiking pattern. We next simulated the two types of neurons over a range of input, and calculated the corresponding firing rates to examine the input-output relationship and how the input current influences the time scale of the response. This is shown below in figure \ref{fig:plot12-14} panel c. We can see that the excitatory neuron starts to exhibit spiking at just above $ 1\, \mu\text{A} / \text{cm}^2$, while the inhibitory neuron model doesnt generate action potentials before $ 2.5\, \mu\text{A} / \text{cm}^2$. In turn, the discontinuity is larger than for the excitatory neuron. The gating variables for the different types are shown in the supplemental material in (reference).
 
 
 
@@ -157,7 +151,7 @@ After characterizing what influences the time scale on the single neuron level, 
 \end{figure}
 
 \subsection{Network connectivity}
-
+\label{section: connectivity}
 We next sought to answer how a network displaying sequential population activity can be built, and what influences the time scale of the activity. To do this, we built a model of a network of HH-type neurons. The connectivity is based on the work done by Sompolinsky et. al (reference). We used models of two types of neurons, excitatory and inhibitory, described in (reference). Our model is connected in the following manner:
 
 \begin{itemize}
@@ -167,14 +161,13 @@ We next sought to answer how a network displaying sequential population activity
     \item All inhibitory neurons inhibit all excitatory neurons
     \item Input current only goes to the first excitatory neuron in the network
 \end{itemize}
-
 An illustration of the network can be seen in figure \ref{fig:grafikk-connectivity} below. The connectivity matrix for the excitatory connections can be seen in figure \ref{fig:conn. matrix} below. 
 
 
 \begin{figure}[ht!]
     \centering
     \includegraphics[width=1.0\linewidth]{figures//05results//HH network/grafikk for connectivity.pdf}
-    \caption{Connectivity for simulated network, excitatory neurons and connections in red, inhibitory in blue. Connections with inhibition only represented for 1 inhibitory and 1 excitatory neuron.}
+    \caption{Connectivity for simulated network, excitatory neurons and connections in red, inhibitory in blue. Excitation indicated by red arrows and inhibition indicated with blue dots. Connections with inhibition only represented for 1 inhibitory and 1 excitatory neuron.}
     \label{fig:grafikk-connectivity}
 \end{figure}
 
@@ -182,20 +175,19 @@ An illustration of the network can be seen in figure \ref{fig:grafikk-connectivi
 \begin{figure}[ht!]
     \centering
     \includegraphics[width=0.5\linewidth]{figures//05results//HH network/excitatory connectivity matrix.pdf}
-    \caption{Connectivity matrix for excitatory population. Connections marked in blue and non-connections in black. Weighted either 1 or 0.}
+    \caption{Connectivity matrix for excitatory population. Connections marked in blue. Weighted either 1 or 0.}
     \label{fig:conn. matrix}
 \end{figure}
 
 
+\section{Characterization of firing of HH neurons in the presence of noise and adaptation}
 
-
-        \section{Characterization of firing of HH neurons in the presence of noise and adaptation}
 
 After observing what generates action potentials in our model, and defining our network consisting of both excitatory and inhibitory neurons, we next sought to investigate the HH model in presence of noisy input, as well as being able to generate a pattern displaying SFA. 
 
 
 \subsection{Parameters affecting firing rate in HH model in presence of adaptation}
-Next we sought to characterize the HH model in presence of adaptation, to see how adaptation influences the time scale both on the single neuron level, and later on in a network. To do this we implemented models of the Ion currents described in (sompolinsky reference), as described in the methods (reference). Namely the A-current, the Persistent Sodium Current, and the Slow Potassium Current which induces adaptation. We simulated the HH model with the parameters described in (reference). The results of the simulation are seen in \ref{fig:plot15-17} below. The plot of the ISI for the excitatory neuron shows an increasing time between spikes, for each successive spike, which shows that the HH model displays SFA for the simulation in the excitatory neuron.
+Next we sought to characterize the HH model in presence of adaptation, to see how adaptation influences the time scale both on the single neuron level, and later on in a network. To do this we implemented models of the Ion currents described in \cite{hansel199813}, as described in the methods. Namely the A-current, the Persistent Sodium Current, and the Slow Potassium Current controlled by the activation variable z, which induces adaptation. We simulated the HH model with the parameters described in tables \ref{tab:parametersHH_adaptation_E} and \ref{tab:parametersHH_adaptation_I}. The results of the simulation are seen in \ref{fig:plot15-17} below. We can see the increase in z over time, because of the neuron spiking. The plot of the ISI for the excitatory neuron shows an increasing time between spikes, for each successive spike, which shows that the HH model displays SFA for the simulation in the excitatory neuron. The inhibitory population does not have implemented the slow potassium current, so there is no adaptation. The time constant for the z-variable is taken at 60 ms from \cite{hansel199813}.
 
 \begin{figure}[ht!]
     \centering
@@ -211,14 +203,14 @@ Next we sought to characterize the HH model in presence of adaptation, to see ho
 
 \subsection{Characterizing sequences of activity}
 
-We now sought to show how adaptation in the neurons that we use to build the network can influence the time scale of the population activity. Our first goal was to show that our network displays sequential activity. When simulating with parameters found in (reference) we can see from the raster plot found in figure (reference) below, that the network displays sequential activity. To determine what influences the time scale of the sequences, we seek to examine the effects of the input current and the conductances, on the sequence duration. Sequence duration is defined as the time difference between the first spike in the first neuron and the last spike of the last neuron, for a sequence traversing the network. 
+We now sought to show how adaptation in the neurons that we use to build the network can influence the time scale of the population activity. Our first goal was to show that our network displays sequential activity. When simulating with parameters found in (reference) we can see from the raster plot found in figure (reference) below, that the network displays sequential activity. To determine what influences the time scale of the sequences, we seek to examine the effects of the input current and the conductances, on the sequence duration. Sequence duration is defined as the time difference between the first spike in the first neuron and the last spike of the last neuron, for a sequence traversing the network. Parameters used are described in figure \ref{tab:HH_raster}. 
 
 \newpage
 
 \begin{figure}[ht!]
     \centering
-    \includegraphics[width=0.8\linewidth]{figures/05results/HH network/first real sequnces.pdf}
-    \caption{Example of raster plot from excitatory population. Black vertical lines represent spikes in the corresponding neuron on y-axis.}
+    \includegraphics[width=1.0\linewidth]{figures/05results/HH network/eksempel på raster E and I.pdf}
+    \caption{ \textbf{a}, Example of raster plot from excitatory population. Black vertical lines represent spikes in the corresponding neuron on y-axis. \textbf{b}, same as in a, for inhibitory population.}
     \label{fig:raster-example}
 \end{figure}
 
@@ -242,8 +234,7 @@ To answer these questions, we first simulated the network across a range of inpu
 
 
 \subsection{Sequence duration as a function of synaptic conductance}
-
-We next simulated the network for a range of excitatory and inhibitory conductances, for both populations. For the excitatory conductance, we can see in figure \ref{fig:gE_E}, panel a, that the sequence duration seems to slightly drop as the excitatory conductance increases, in the excitatory population.  For the inhibitory population, seen in figure \ref{fig:gE_E}, panel c, there also appears to be a slight downward trend. From this we can conclude that the sequence duration might decrease as a function of the excitatory conductance, in the excitatory and the inhibitory population. For the inhibitory conductance, we can see in figure \ref{fig:gI_I} panel a that there isn't that strong of a trend in mean sequence duration over the different simulations for the excitatory population. For the inhibitory population, seen in figure \ref{fig:gI_I} panel b, there is like in the excitatory population, no clear trend of changing sequence duration for increasing inhibitory conductance, but the range where sequences are present is small compared to the simulations of excitatory conductance. From these results we can deduce that the inhibitory conductance doesn't have a clear influence on the mean sequence durations. 
+We know from Sompolinsky et al. \cite{hansel199813} that an increase in traveling wave velocity, meaning a shorter sequence duration, is related to an increase in conductance. We would like to investigate if the conductances used in our model have an influence on the duration of the sequences observed. To do this we simulated the network for a range of excitatory and inhibitory conductances, for both populations. For the excitatory conductance, we can see in figure \ref{fig:gE_E}, panel a, that the sequence duration seems to slightly drop as the excitatory conductance increases, in the excitatory population.  For the inhibitory population, seen in figure \ref{fig:gE_E}, panel c, there also appears to be a slight downward trend. From this we can conclude that the sequence duration might decrease as a function of the excitatory conductance, in the excitatory and the inhibitory population. For the inhibitory conductance, we can see in figure \ref{fig:gI_I} panel a that there isn't that strong of a trend in mean sequence duration over the different simulations for the excitatory population. For the inhibitory population, seen in figure \ref{fig:gI_I} panel b, there is like in the excitatory population, no clear trend of changing sequence duration for increasing inhibitory conductance, but the range where sequences are present is small compared to the simulations of excitatory conductance. From these results we can deduce that the inhibitory conductance doesn't have a clear influence on the mean sequence durations. This might be due to the inhibitory population not having as strong influence on the network, because as we could see earlier the inhibitory neurons have a lower firing rate for the same input current, compared to the excitatory.
 
 \begin{figure}
     \centering
