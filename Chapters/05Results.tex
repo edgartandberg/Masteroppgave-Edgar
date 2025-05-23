@@ -174,8 +174,8 @@ An illustration of the network can be seen in figure \ref{fig:grafikk-connectivi
 
 \begin{figure}[ht!]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures//05results//HH network/excitatory connectivity matrix.pdf}
-    \caption{Connectivity matrix for excitatory population. Connections marked in blue. Weighted either 1 or 0.}
+    \includegraphics[width=0.8\linewidth]{figures/05results/HH network/connectivity matrix.pdf}
+    \caption{Connectivity matrix for both populations. Connections marked in blue from column, to row. Top left region is excitatory to excitatory. Bottom left region is excitatory to inihibitory. Top right region is inhibitory to excitatory. Bottom right region is inhibitory to inhibitory. Neurons 1 and 6 marked on the grid. Connections are binary weighted, either 1 or 0.}
     \label{fig:conn. matrix}
 \end{figure}
 
@@ -233,8 +233,10 @@ To answer these questions, we first simulated the network across a range of inpu
 
 
 
-\subsection{Sequence duration as a function of synaptic conductance}
-We know from Sompolinsky et al. \cite{hansel199813} that an increase in traveling wave velocity, meaning a shorter sequence duration, is related to an increase in conductance. We would like to investigate if the conductances used in our model have an influence on the duration of the sequences observed. To do this we simulated the network for a range of excitatory and inhibitory conductances, for both populations. For the excitatory conductance, we can see in figure \ref{fig:gE_E}, panel a, that the sequence duration seems to slightly drop as the excitatory conductance increases, in the excitatory population.  For the inhibitory population, seen in figure \ref{fig:gE_E}, panel c, there also appears to be a slight downward trend. From this we can conclude that the sequence duration might decrease as a function of the excitatory conductance, in the excitatory and the inhibitory population. For the inhibitory conductance, we can see in figure \ref{fig:gI_I} panel a that there isn't that strong of a trend in mean sequence duration over the different simulations for the excitatory population. For the inhibitory population, seen in figure \ref{fig:gI_I} panel b, there is like in the excitatory population, no clear trend of changing sequence duration for increasing inhibitory conductance, but the range where sequences are present is small compared to the simulations of excitatory conductance. From these results we can deduce that the inhibitory conductance doesn't have a clear influence on the mean sequence durations. This might be due to the inhibitory population not having as strong influence on the network, because as we could see earlier the inhibitory neurons have a lower firing rate for the same input current, compared to the excitatory.
+\subsection{Sequence duration as a function of conductance}
+We know from Sompolinsky et al. \cite{hansel199813} that an increase in traveling wave velocity, meaning a shorter sequence duration, is related to an increase in conductance. We would like to investigate if the conductances used in our model have an influence on the duration of the sequences observed. To do this we simulated the network for a range of excitatory and inhibitory conductances, for both populations. We also simulated over a range of the adaptation conductance, $g_{z}$. For the excitatory conductance, we can see in figure \ref{fig:gE_E}, panel a, that the sequence duration seems to slightly drop as the excitatory conductance increases, in the excitatory population.  For the inhibitory population, seen in figure \ref{fig:gE_E}, panel c, there also appears to be a slight downward trend. From this we can conclude that the sequence duration might decrease as a function of the excitatory conductance, in the excitatory and the inhibitory population. For the inhibitory conductance, we can see in figure \ref{fig:gI_I} panel a that there isn't that strong of a trend in mean sequence duration over the different simulations for the excitatory population. For the inhibitory population, seen in figure \ref{fig:gI_I} panel b, there is like in the excitatory population, no clear trend of changing sequence duration for increasing inhibitory conductance, but the range where sequences are present is small compared to the simulations of excitatory conductance. From these results we can deduce that the inhibitory conductance doesn't have a clear influence on the mean sequence durations. This might be due to the inhibitory population not having as strong influence on the network, because as we could see earlier the inhibitory neurons have a lower firing rate for the same input current, compared to the excitatory. The adaptation conductance, seems to influence the sequence durations. We can in figure \ref{fig:gz} panel c, that the average sequence duration in the excitatory population increases as a function of the adaptation conductance. This is complementery with the findings in Sompolinsky et al. \cite{hansel199813} figure 13.24 b. The same seems to happen in the inhibitory population, up until 120 ms/cm$^{2}$, after which it seems to decline. This is as expected, because we know from before that the adaptation contributes to decreasing the firing rate for HH type neurons, and an increased adaptation conductance leads to an increased SFA. We can also see in the excitatory population, that the later the sequence in the simlution, the longer the sequence lasts (\ref{fig:gz} panel a). This makes sense, as the adaptation is increasing over a simulation, and will be at its largest at the end. This is also the case in the inhibitory population, up until 120 ms/cm$^{2}$. Raster plots for the excitatory and inhibitory population for $g_{z}$ = 10 and 150 ms/cm$^{2}$ can be seen in figure \ref{fig:raster-gz} below. After 120 ms/cm$^{2}$ the middle sequence is the longest, before the duration drops for the last sequence. One reason for this could be due to the fact that the adaptation is only applied to the excitatory population, and its effects are not necessarily that apparent for the inhibitory. \textcolor{red}{This last result im not quite sure why, would be helpful with some input.}
+
+
 
 \begin{figure}
     \centering
@@ -252,3 +254,16 @@ We know from Sompolinsky et al. \cite{hansel199813} that an increase in travelin
 \end{figure}
 
 
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/05results/HH network/plot 27 - g_z.pdf}
+    \caption{Same as in figure \ref{fig:23-24}, but as a function of adaptation conductance}
+    \label{fig:gz}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/05results/HH network/raster example.pdf}
+    \caption{Example of raster plots from simulations over adaptation current. \textbf{a}, excitatory population, $g_{z}$ = 10. \textbf{b}, excitatory population, $g_{z}$ = 150. \textbf{c}, inhibitory population, $g_{z}$ = 10. \textbf{d}, inhibitory population, $g_{z}$ = 150.}
+    \label{fig:raster-gz}
+\end{figure}
