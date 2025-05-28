@@ -77,6 +77,7 @@ Where $a_{0}>0$ and $u_{th}$, the critical voltage for spike initiation, is defi
 
  \begin{equation}
      I = I_{C} + I_{\text{Na}} + I_{\text{K}} + I_{\text{L}}
+     \label{eq: HH input currents}
  \end{equation}
 Where I is the total current, $I_{C}$ is the capacitive current, $I_{\text{Na}}$ is the sodium current, $I_{\text{K}}$ is the potassium current and $I_{\text{L}}$ is the leak current. The current $I_{c}$ flowing through the membrane is the same as in equation \ref{eq: capacitance dt}. The current through the ion channels are described by the equations for the three ion currents. The channels are characterized either by a maximum conductance or a resistance, and gating variables to model the probability that a channel is open at a given moment in time. 
 
@@ -142,6 +143,7 @@ The leak current is given by:
 \end{equation}
 Where $g_{\text{L}}$ is a voltage-independent conductance $g_{\text{L}} = 1/R$, where R is the membrane resistance and $u_{L}$ is the reversal potential. So far we have described the equations governing the standard Hodgkin-Huxley model. \newpage
 
+
 \subsection{Adaptation}
 
 Adaptation is a decrease in a neurons response when receiving repeated or prolonged stimulation \cite{benda2021neural}. This can be quantified by an increased ISI over the course of the spike train (figure \ref{fig:ISI plot}). There are multiple mechanisms that could cause spike frequency adaptation in a biological neuron. Calcium-activated potassium currents is one example. These currents suppress the membrane potential, inhibiting the generation of action potentials \cite{benda2021neural}. Another example is the depression of input synapses, which decreases the input to the neuron.
@@ -161,7 +163,7 @@ A common approach to generate SFA, is introducing an adaptation current in the L
 \tau_k \frac{\mathrm{~d} w_k}{\mathrm{~d} t}=a_k\left(u-u_{\text {rest }}\right)-w_k+b_k \tau_k \sum_{t^{(f)}} \delta\left(t-t^{(f)}\right)
     \label{eq: LIF A dw/dt}
 \end{equation}
-where $a_{k}$ is the coupling of membrane potential to the adaptation current. The adaptation current evolves with time constant $\tau_{k}$. When $u_{th}$ is reached at firing time $t^{(f)}$, $w_{k}$ increases by an amount $b_{k}$. 
+where $a_{k}$ is the coupling of membrane potential to the adaptation current. The adaptation current evolves with time constant $\tau_{k}$. When $u_{th}$ is reached at firing time $t^{(f)}$, the increase in $w_{k}$ is scaled by an amount $b_{k}$. 
 We then add the adaptation term at the end of the expression from \ref{eq:I(t)}:
 \begin{equation}
     I(t) = C_{m}\frac{du}{dt} + \frac{u-u_{\text {rest }}}{R} + \sum_{k}^{}w_{k}
@@ -176,7 +178,7 @@ An illustration of adaptation on the membrane potential and the inducing adaptat
 \begin{figure}[ht!]
     \centering
     \includegraphics[width=0.75\linewidth]{figures/04Theory/example w_k.png}
-    \caption{Example of adaptation current, from \cite{brette2005adaptive}. Top: Membrane potential trajectory produced by input current and adaptation current, as a function of time in ms. Visually we can observe the interval between each spike increasing over time. Bottom: Adaptation current, measured in nA, as a function of time in ms. Increasing adaptation current for every subsequent spike.}
+    \caption{Example of adaptation current, from \cite{brette2005adaptive}. Top: Membrane potential trajectory (y-axis) produced by input current and adaptation current, as a function of time in ms (x-axis). Visually we can observe the interval between each spike increasing over time. Bottom: Adaptation current w, measured in nA, as a function of time in ms. Visually we can observe an increasing adaptation current for every subsequent spike.}
     \label{fig:example w_k}
 \end{figure}
 
@@ -245,6 +247,7 @@ Where the time constant $\tau_{z}$ is set to 60 msec and z is the activation var
 
 
 \section{Neuronal communication}
+\label{neuronal communication}
 
 In the present work we seek to implement the HH model described, including the currents $I_{A}$, $I_{NaP}$ and $I_{z}$, to simulate a network of neurons that interact. In the same way as biological neurons can either excite (activate) or inibit (deactivate) another neuron, we define two neural populations. The excitatory neurons, that transmit a signal that increases the response in terms of firings rate in our model, and the inhibitory neurons, that transmit a signal that decrease the response in our model. 
 
