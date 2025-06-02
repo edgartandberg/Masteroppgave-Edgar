@@ -16,6 +16,15 @@ mathfontname=mathsf]{mhchem} % chemical symbols, my guy
 
 \usepackage{svg}
 \usepackage{hyperref} % to include hyperlinks
+
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,      
+    urlcolor=blue,
+    }
+
+    
 \usepackage[dvipsnames]{xcolor} % freaky color
 \usepackage{underscore}
 \usepackage{wrapfig}
@@ -77,7 +86,7 @@ mathfontname=mathsf]{mhchem} % chemical symbols, my guy
 \noindent  \textcolor{gray}{\large Edgar Aksel Tandberg} \\
 \vspace{1cm}
 
-\noindent \textbf{\Large Implementation and characterization of \newline neural models with spike frequency adaptation for oscillatory sequences} \\
+\noindent \textbf{\Large Implementation and characterization of neural models with spike frequency adaptation for interrogating the time scale of oscillatory sequences} \\
 \vspace{0.5cm}
 
 
@@ -86,7 +95,7 @@ mathfontname=mathsf]{mhchem} % chemical symbols, my guy
 \noindent Masters thesis in Chemical Engineering \& Biotechnology \\
 Supervisor: Soledad Gonzalo Cogno \\
 Co-supervisor: Eivind Almaas \\
-May 2025 \\
+June 2025 \\
 
 
 
@@ -117,9 +126,11 @@ Kavli Institute for Systems Neuroscience (KISN) \\
 \addcontentsline{toc}{chapter}{\protect\numberline{}Abstract} %add the chapter to the table of contents, this is not automatically added when creating unnumbered chapters (*). Add it in a chapter style, and keep all chapters on the same numberline indent regardless of number or not on the chapter
 \input{Chapters/00Abstract} %insert the chapter text from the files
 
-%\chapter*{Preface}
-%\addcontentsline{toc}{chapter}%{\protect\numberline{}Preface} 
-%\input{Chapters/01Preface}
+\chapter*{Acknowledgments}
+\addcontentsline{toc}{chapter}{\protect\numberline{}Acknowledgments} 
+\input{Chapters/01Preface}
+
+
 
 \tableofcontents
 \addcontentsline{toc}{chapter}{\protect\numberline{}Contents}
