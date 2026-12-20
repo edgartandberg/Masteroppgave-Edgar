@@ -27,7 +27,7 @@ The thesis characterizes both a leaky integrate-and-fire (LIF) model and a condu
 
 For neuron population $x$, with $\theta$ identifying a neuron within that population, the membrane equation is
 
-$$
+```math
 C_m \frac{du^x(\theta,t)}{dt}
 = I^x(\theta,t)
 - I_{\mathrm{Na}}
@@ -36,7 +36,7 @@ C_m \frac{du^x(\theta,t)}{dt}
 - I_{\mathrm A}
 - I_{\mathrm{NaP}}
 - I_z .
-$$
+```
 
 The currents include:
 
@@ -48,30 +48,30 @@ The currents include:
 
 The slow potassium adaptation current is
 
-$$
+```math
 I_z = g_z z(u-u_K),
-$$
+```
 
 with activation dynamics
 
-$$
+```math
 \frac{dz}{dt}
 = \frac{z_{\infty}(u)-z}{\tau_z},
 \qquad
 z_{\infty}(u)
 = \frac{1}{1+\exp[-0.7(u+70)]},
-$$
+```
 
 where $g_z$ is the adaptation conductance and $\tau_z=60$ ms. Increasing $g_z$ strengthens adaptation and suppresses activity over time.
 
 For communication between populations,
 
-$$
+```math
 I^x(\theta,t)
 = I^{xy}(\theta,t)
 + I^{xx}(\theta,t)
 + I^{x0}(\theta,t),
-$$
+```
 
 where $I^{xy}$ is input from population $y$, $I^{xx}$ is recurrent input within population $x$, and $I^{x0}$ is external input.
 
