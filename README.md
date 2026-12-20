@@ -4,6 +4,19 @@
 
 > This repository contains the LaTeX source for my master's thesis investigating how spike-frequency adaptation and network parameters influence the time scale of neural activity propagation.
 
+## Table of contents
+
+- [Summary](#summary)
+- [Main research question](#main-research-question)
+- [Core model](#core-model)
+- [Network architecture](#network-architecture)
+- [Results](#results)
+  - [Single-neuron characterization](#single-neuron-characterization)
+  - [Sequential activity](#sequential-activity)
+- [Discussion](#discussion)
+- [Interpretations and limitations](#interpretations-and-limitations)
+- [Repository contents](#repository-contents)
+
 ## Summary
 
 Neurons can organize their activity into oscillatory sequences: patterns in which groups of cells become active successively rather than simultaneously. In the medial entorhinal cortex (MEC), oscillations have been observed over many different time scales, including ultraslow oscillations lasting tens of seconds or minutes. These slow patterns may help coordinate faster oscillations and may provide a substrate for forming activity patterns associated with behavioural or memory-related time scales.
